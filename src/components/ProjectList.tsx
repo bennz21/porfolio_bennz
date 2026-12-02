@@ -1,0 +1,201 @@
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Link } from 'react-router-dom';
+import SectionTitle from './SectionTitle';
+import { PROJECTS, type ProjectItem } from '../data/portfolio';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ProjectRow = ({
+  index,
+  project,
+  selectedProject,
+  onMouseEnter,
+}: {
+  index: number;
+  project: ProjectItem;
+  selectedProject: string | null;
+  onMouseEnter: (slug: string) => void;
+}) => {
+  return (
+    <Link
+      to={`/projects/${project.slug}`}
+      className="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all"
+      onMouseEnter={() => onMouseEnter(project.slug)}
+    >
+      {selectedProject === null && (
+        <img
+          src={project.thumbnail}
+          alt={project.title}
+          width={300}
+          height={200}
+          loading="lazy"
+          className="w-full object-cover mb-6 aspect-[3/2] object-top md:hidden"
+        />
+      )}
+      <div className="flex gap-2 md:gap-5">
+        <div className="font-anton text-muted-foreground">
+          _{(index + 1).toString().padStart(2, '0')}.
+        </div>
+        <div>
+          <h4 className="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
+            {project.title}
+            <span className="text-foreground opacity-0 group-hover:opacity-100 transition-all">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="36"
+                height="36"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <path d="M10 14 21 3" />
+                <path d="M15 3h6v6" />
+              </svg>
+            </span>
+          </h4>
+          <div className="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs">
+            {project.techStack.slice(0, 3).map((tech, idx, stackArr) => (
+              <div className="gap-3 flex items-center" key={tech}>
+                <span>{tech}</span>
+                {idx !== stackArr.length - 1 && (
+                  <span className="inline-block size-2 rounded-full bg-background-light" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+};
+
+const ProjectList = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const imageContainer = useRef<HTMLDivElement>(null);
+  const [selectedProject, setSelectedProject] = useState<string | null>(
+    PROJECTS[0].slug,
+  );
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (window.innerWidth < 768) {
+        setSelectedProject(null);
+      } else {
+        setSelectedProject(PROJECTS[0].slug);
+      }
+
+      const handleMouseMove = (e: MouseEvent) => {
+        if (!containerRef.current || !imageContainer.current) return;
+        if (window.innerWidth < 768) return;
+
+        const containerRect = containerRef.current.getBoundingClientRect();
+        const imageRect = imageContainer.current.getBoundingClientRect();
+        const offsetTop = e.clientY - containerRect.top;
+
+        if (
+          containerRect.top > e.clientY ||
+          containerRect.bottom < e.clientY ||
+          containerRect.left > e.clientX ||
+          containerRect.right < e.clientX
+        ) {
+          gsap.to(imageContainer.current, {
+            duration: 0.3,
+            opacity: 0,
+          });
+          return;
+        }
+
+        gsap.to(imageContainer.current, {
+          duration: 0.3,
+          opacity: 1,
+          y: offsetTop - imageRect.height / 2,
+        });
+      };
+
+      window.addEventListener('mousemove', handleMouseMove);
+      return () => {
+        window.removeEventListener('mousemove', handleMouseMove);
+      };
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top bottom',
+          end: 'top 80%',
+          toggleActions: 'restart none none reverse',
+          scrub: 1,
+        },
+      });
+
+      tl.from(containerRef.current, {
+        y: 150,
+        opacity: 0,
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      className="pb-section"
+      id="selected-projects"
+      ref={containerRef}
+    >
+      <div className="container">
+        <SectionTitle title="SELECTED PROJECTS" />
+
+        <div className="group/projects relative">
+          {selectedProject !== null && (
+            <div
+              className="max-md:hidden absolute right-0 top-0 z-[1] pointer-events-none w-[200px] xl:w-[350px] aspect-[3/4] overflow-hidden opacity-0"
+              ref={imageContainer}
+            >
+              {PROJECTS.map((project) => (
+                <img
+                  src={project.thumbnail}
+                  alt="Project"
+                  width={400}
+                  height={500}
+                  loading="lazy"
+                  className={`absolute inset-0 transition-all duration-500 w-full h-full ${project.thumbnailFit === 'contain'
+                    ? 'object-contain'
+                    : 'object-cover'
+                    } ${project.slug !== selectedProject ? 'opacity-0' : 'opacity-100'
+                    }`}
+                  key={project.slug}
+                />
+              ))}
+            </div>
+          )}
+
+          <div className="flex flex-col max-md:gap-10">
+            {PROJECTS.map((project, index) => (
+              <ProjectRow
+                index={index}
+                project={project}
+                selectedProject={selectedProject}
+                onMouseEnter={setSelectedProject}
+                key={project.slug}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ProjectList;
