@@ -10,6 +10,16 @@ export interface ExperienceItem {
   ownership: string[];
 }
 
+export interface FreelanceItem {
+  title: string;
+  slug?: string;
+  client: string;
+  duration: string;
+  description: string;
+  techStack: string[];
+  thumbnail?: string;
+}
+
 export interface ProjectItem {
   title: string;
   slug: string;
@@ -104,6 +114,66 @@ export const MY_EXPERIENCE: ExperienceItem[] = [
       'Gathered requirements directly from stakeholders and built scheduling, billing, and operations workflows using Next.js and Firebase.',
       'Developed dual-user application flows and integrated transactional email notifications via Zoho Mail.',
       'Configured Firestore security rules and role-based authentication to protect sensitive user records.',
+    ],
+  },
+];
+
+export const FREELANCE_WORK: FreelanceItem[] = [
+  {
+    title: 'Nutritionist Practice & Consultation Website',
+    slug: 'nutritionist-practice-website',
+    client: 'Sports Nutritionist & Clinical Dietitian',
+    duration: '2026',
+    description:
+      'A modern, interactive web application and practitioner portal featuring consultation booking, sports genomics (DNA kit) enquiries, athlete case studies, interactive nutrition tools, and a real-time Supabase-backed admin dashboard.',
+    techStack: ['React 19', 'Vite 8', 'Supabase', 'HTML5 Canvas', 'Three.js'],
+    thumbnail: '/projects/thumbnail/nutritionist-practice-website.jpg',
+  },
+];
+
+export const FREELANCE_PROJECTS: ProjectItem[] = [
+  {
+    title: 'Nutritionist Practice & Consultation Website',
+    slug: 'nutritionist-practice-website',
+    year: 2026,
+    description: `
+      <p>Sports Nutritionist &amp; Clinical Dietitian Website — an interactive web application and practitioner portal featuring consultation booking, sports genomics (DNA kit) enquiries, athlete case studies, nutrition tools, and a real-time admin dashboard.</p>
+
+      <h3>Public Website Features</h3>
+      <ul>
+        <li>Scroll-driven hero showcase introducing the clinical &amp; sports nutrition philosophy</li>
+        <li>Step-by-step clinical coaching framework &amp; interactive practitioner profile with photo carousel</li>
+        <li>Filterable athlete case studies &amp; transformation stories with multi-image galleries</li>
+        <li>Dynamic coaching programs &amp; packages (<em>Elite Athlete: Performance &amp; Recovery</em>, <em>Young Athlete Program</em>, <em>Weight Management &amp; Body Composition</em>)</li>
+        <li>Dedicated DNA Kit &amp; Sports Genomics portal with an interactive 3D rotating DNA double-helix visualization and enquiry flow</li>
+        <li>60-second interactive Nutrition Diagnostic Quiz recommending personalized fueling strategies</li>
+        <li>Program-aware consultation booking form, client testimonials, FAQ section, and floating WhatsApp support</li>
+      </ul>
+
+      <h3>Practitioner Admin Dashboard</h3>
+      <ul>
+        <li>Restricted single-practitioner login portal</li>
+        <li>Real-time appointments &amp; enquiries management with status tracking (pending, contacted, confirmed, completed, cancelled)</li>
+        <li>Create, edit, publish, and toggle pricing for coaching programs &amp; packages</li>
+        <li>Create &amp; edit athlete stories with direct image uploads</li>
+        <li>Desktop notifications for new consultation bookings and enquiries</li>
+      </ul>
+    `,
+    role: `
+      Full-Stack Freelance Developer — designed and built the complete public website, interactive nutrition &amp; DNA portal tools, consultation booking flow, and real-time practitioner admin dashboard.
+    `,
+    techStack: [
+      'React',
+      'Vite',
+      'Supabase',
+      'PostgreSQL',
+      'HTML5 Canvas',
+      'Three.js',
+      'Vercel',
+    ],
+    thumbnail: '/projects/thumbnail/nutritionist-practice-website.jpg',
+    images: [
+      '/projects/images/nutritionist-practice-website-1.jpg',
     ],
   },
 ];

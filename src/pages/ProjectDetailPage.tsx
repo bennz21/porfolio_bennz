@@ -4,13 +4,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import ArrowAnimation from '../components/ArrowAnimation';
-import { PROJECTS } from '../data/portfolio';
+import { FREELANCE_PROJECTS, PROJECTS } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ProjectDetailPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const project = [...PROJECTS, ...FREELANCE_PROJECTS].find(
+    (p) => p.slug === slug,
+  );
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

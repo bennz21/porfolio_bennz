@@ -7,6 +7,7 @@ const COLORS = [
   'bg-yellow-500 text-black',
   'bg-blue-500 text-white',
   'bg-teal-500 text-black',
+  'bg-primary text-black',
   'bg-indigo-500 text-white',
 ];
 
@@ -14,6 +15,7 @@ const MENU_LINKS = [
   { name: 'Home', url: '/' },
   { name: 'About Me', url: '/#about-me' },
   { name: 'Experience', url: '/#my-experience' },
+  { name: 'Freelance', url: '/#freelance' },
   { name: 'Projects', url: '/#selected-projects' },
 ];
 

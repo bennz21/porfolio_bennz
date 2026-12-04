@@ -1,6 +1,7 @@
 import AboutMe from '../components/AboutMe';
 import Banner from '../components/Banner';
 import Experiences from '../components/Experiences';
+import Freelance from '../components/Freelance';
 import ProjectList from '../components/ProjectList';
 import Skills from '../components/Skills';
 
@@ -11,6 +12,7 @@ const HomePage = () => {
       <AboutMe />
       <Skills />
       <Experiences />
+      <Freelance />
       <ProjectList />
     </div>
   );
