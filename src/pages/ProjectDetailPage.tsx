@@ -166,32 +166,34 @@ const ProjectDetailPage = () => {
           </div>
         </div>
 
-        <div
-          className="fade-in-later relative flex flex-col gap-2 max-w-[800px] mx-auto"
-          id="images"
-        >
-          {project.images.map((image) => (
-            <div
-              key={image}
-              className="group relative w-full aspect-[750/400] bg-background-light"
-              style={{
-                backgroundImage: `url(${image})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center 50%',
-                backgroundRepeat: 'no-repeat',
-              }}
-            >
-              <a
-                href={image}
-                target="_blank"
-                rel="noreferrer"
-                className="absolute top-4 right-4 bg-background/70 text-foreground size-12 inline-flex justify-center items-center transition-all opacity-0 hover:bg-primary hover:text-primary-foreground group-hover:opacity-100"
+        {project.images.length > 0 && (
+          <div
+            className="fade-in-later relative flex flex-col gap-2 max-w-[800px] mx-auto"
+            id="images"
+          >
+            {project.images.map((image) => (
+              <div
+                key={image}
+                className="group relative w-full aspect-[750/400] bg-background-light"
+                style={{
+                  backgroundImage: `url(${image})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center 50%',
+                  backgroundRepeat: 'no-repeat',
+                }}
               >
-                <ExternalLink />
-              </a>
-            </div>
-          ))}
-        </div>
+                <a
+                  href={image}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="absolute top-4 right-4 bg-background/70 text-foreground size-12 inline-flex justify-center items-center transition-all opacity-0 hover:bg-primary hover:text-primary-foreground group-hover:opacity-100"
+                >
+                  <ExternalLink />
+                </a>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

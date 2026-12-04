@@ -24,7 +24,7 @@ const ProjectRow = ({
       className="project-item group leading-none py-5 md:border-b first:!pt-0 last:pb-0 last:border-none md:group-hover/projects:opacity-30 md:hover:!opacity-100 transition-all"
       onMouseEnter={() => onMouseEnter(project.slug)}
     >
-      {selectedProject === null && (
+      {selectedProject === null && project.thumbnail && (
         <img
           src={project.thumbnail}
           alt={project.title}
@@ -59,7 +59,12 @@ const ProjectRow = ({
               </svg>
             </span>
           </h4>
-          <div className="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs">
+          <div className="mt-2 flex flex-wrap items-center gap-3 text-muted-foreground text-xs">
+            {project.category && (
+              <span className="px-2 py-0.5 border border-border text-foreground uppercase tracking-wider text-[10px]">
+                {project.category}
+              </span>
+            )}
             {project.techStack.slice(0, 3).map((tech, idx, stackArr) => (
               <div className="gap-3 flex items-center" key={tech}>
                 <span>{tech}</span>
@@ -163,21 +168,49 @@ const ProjectList = () => {
               className="max-md:hidden absolute right-0 top-0 z-[1] pointer-events-none w-[200px] xl:w-[350px] aspect-[3/4] overflow-hidden opacity-0"
               ref={imageContainer}
             >
-              {PROJECTS.map((project) => (
-                <img
-                  src={project.thumbnail}
-                  alt="Project"
-                  width={400}
-                  height={500}
-                  loading="lazy"
-                  className={`absolute inset-0 transition-all duration-500 w-full h-full ${project.thumbnailFit === 'contain'
-                    ? 'object-contain'
-                    : 'object-cover'
-                    } ${project.slug !== selectedProject ? 'opacity-0' : 'opacity-100'
-                    }`}
-                  key={project.slug}
-                />
-              ))}
+              {PROJECTS.map((project) =>
+                project.thumbnail ? (
+                  <img
+                    src={project.thumbnail}
+                    alt={project.title}
+                    width={400}
+                    height={500}
+                    loading="lazy"
+                    className={`absolute inset-0 transition-all duration-500 w-full h-full ${project.thumbnailFit === 'contain'
+                      ? 'object-contain'
+                      : 'object-cover'
+                      } ${project.slug !== selectedProject ? 'opacity-0' : 'opacity-100'
+                      }`}
+                    key={project.slug}
+                  />
+                ) : (
+                  <div
+                    key={project.slug}
+                    className={`absolute inset-0 transition-all duration-500 w-full h-full bg-background-light border border-border p-6 flex flex-col justify-between ${project.slug !== selectedProject ? 'opacity-0' : 'opacity-100'
+                      }`}
+                  >
+                    <div className="flex items-center justify-between text-xs uppercase tracking-widest text-muted-foreground">
+                      <span>{project.category ?? 'Project'}</span>
+                      <span>{project.year}</span>
+                    </div>
+                    <div>
+                      <p className="font-anton text-3xl leading-tight text-foreground mb-4">
+                        {project.title}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.techStack.slice(0, 5).map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-xs px-2 py-1 bg-background text-muted-foreground border border-border"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ),
+              )}
             </div>
           )}
 

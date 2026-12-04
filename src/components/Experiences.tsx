@@ -57,6 +57,13 @@ const Experiences = () => {
                 {item.title}
               </p>
               <p className="text-lg text-muted-foreground">{item.duration}</p>
+              <ul className="mt-5 space-y-2.5 max-w-3xl text-base text-muted-foreground list-disc pl-5">
+                {item.ownership.map((point) => (
+                  <li key={point} className="leading-relaxed">
+                    {point}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

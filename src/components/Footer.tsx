@@ -1,11 +1,10 @@
-import { GitFork, Star } from 'lucide-react';
 import { GENERAL_INFO } from '../data/portfolio';
 
 const Footer = () => {
   return (
     <footer className="text-center pb-5" id="contact">
       <div className="container">
-        <p className="text-lg">Have a project in mind?</p>
+        <p className="text-lg">Open to full-time Software Developer roles</p>
         <a
           href={`mailto:${GENERAL_INFO.email}`}
           className="text-3xl sm:text-4xl font-anton inline-block mt-5 mb-10 hover:underline"
@@ -20,15 +19,7 @@ const Footer = () => {
             rel="noreferrer"
             className="leading-none text-muted-foreground hover:underline hover:text-white"
           >
-            Design &amp; built by Bennz Prem Kumar
-            <div className="flex items-center justify-center gap-5 pt-1">
-              <span className="flex items-center gap-2">
-                <Star size={18} /> {GENERAL_INFO.stars}
-              </span>
-              <span className="flex items-center gap-2">
-                <GitFork size={18} /> {GENERAL_INFO.forks}
-              </span>
-            </div>
+            Bennz Prem Kumar &middot; Bengaluru, India
           </a>
         </div>
       </div>

@@ -48,9 +48,7 @@ const Banner = () => {
           </p>
           <a
             className="group h-12 px-8 inline-flex justify-center items-center gap-2 text-lg uppercase font-anton tracking-widest outline-none transition-colors relative overflow-hidden bg-primary text-primary-foreground hover:bg-primary-hover mt-9 banner-button slide-up-and-fade"
-            target="_blank"
-            rel="noopener noreferrer"
-            href={GENERAL_INFO.upworkProfile}
+            href={`mailto:${GENERAL_INFO.email}?subject=${encodeURIComponent(GENERAL_INFO.emailSubject)}&body=${encodeURIComponent(GENERAL_INFO.emailBody)}`}
           >
             <span className="absolute top-[200%] left-0 right-0 h-full bg-white rounded-[50%] group-hover:top-0 transition-all duration-500 scale-150" />
             <span className="z-[1]">Let&apos;s Talk</span>
@@ -72,15 +70,15 @@ const Banner = () => {
           </div>
           <div className="slide-up-and-fade">
             <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-              7+
+              9+
             </h5>
-            <p className="text-muted-foreground">Completed Projects</p>
+            <p className="text-muted-foreground">Projects Shipped</p>
           </div>
           <div className="slide-up-and-fade">
             <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-              10K+
+              6+
             </h5>
-            <p className="text-muted-foreground">Hours Worked</p>
+            <p className="text-muted-foreground">Production Systems</p>
           </div>
         </div>
       </div>
