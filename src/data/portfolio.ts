@@ -129,6 +129,21 @@ export const FREELANCE_WORK: FreelanceItem[] = [
     techStack: ['React 19', 'Vite 8', 'Supabase', 'HTML5 Canvas', 'Three.js'],
     thumbnail: '/projects/thumbnail/nutritionist-practice-website.jpg',
   },
+  {
+    title: 'AquaResourceWorld',
+    slug: 'aquaresourceworld',
+    client: 'International B2B Marketplace',
+    duration: '2026',
+    description:
+      'International B2B marketplace platform built for an overseas client, featuring a manufacturer/vendor ecosystem, authentication, and administrative controls backed by MySQL.',
+    techStack: [
+      'React.js',
+      'TypeScript',
+      'MySQL',
+      'Authentication',
+      'Admin Dashboard',
+    ],
+  },
 ];
 
 export const FREELANCE_PROJECTS: ProjectItem[] = [
@@ -176,9 +191,36 @@ export const FREELANCE_PROJECTS: ProjectItem[] = [
       '/projects/images/nutritionist-practice-website-1.jpg',
     ],
   },
+  {
+    title: 'AquaResourceWorld',
+    slug: 'aquaresourceworld',
+    category: 'Company',
+    year: 2026,
+    description: `
+      <p>International B2B marketplace platform built for an overseas client, featuring a manufacturer/vendor ecosystem, authentication, and administrative controls backed by MySQL.</p>
+
+      <h3>Key Engineering Highlights</h3>
+      <ul>
+        <li>Worked independently as sole developer to deliver the homepage, authentication flows, and admin panel.</li>
+        <li>Built a manufacturer ecosystem enabling vendors to register and upload product listings.</li>
+        <li>Owned ongoing MySQL backup management and frontend maintenance to safeguard production data.</li>
+      </ul>
+    `,
+    role: `
+      Sole Developer (Sixs Sports And Business Solutions Inc) — delivered end-to-end frontend, backend integration, vendor workflows, and MySQL backup operations.
+    `,
+    techStack: [
+      'React.js',
+      'TypeScript',
+      'MySQL',
+      'Authentication',
+      'Admin Dashboard',
+    ],
+    images: [],
+  },
 ];
 
-export const PROJECTS: ProjectItem[] = [
+export const PERSONAL_PROJECTS: ProjectItem[] = [
   {
     title: 'Event Driven Seat Reservation',
     slug: 'event-driven-seat-reservation',
@@ -239,6 +281,66 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    title: 'Byte Eat – AI Restaurant App',
+    slug: 'byte-eat-restaurant-app',
+    category: 'Personal',
+    year: 2026,
+    description: `
+      <p>Cross-platform restaurant ordering application featuring an AI voice assistant for natural-language menu discovery, personalized recommendations, secure payments, and live delivery tracking.</p>
+
+      <h3>Key Features &amp; Architecture</h3>
+      <ul>
+        <li>Built a cross-platform mobile experience in Flutter backed by Flask APIs and Supabase.</li>
+        <li>Implemented an AI voice assistant using the Groq API and Pinecone vector search for natural-language menu recommendations and ordering interaction.</li>
+        <li>Integrated Razorpay for digital checkout and the Google Maps API for real-time delivery tracking.</li>
+      </ul>
+    `,
+    role: `
+      Solo Full-Stack &amp; Mobile Developer — built the Flutter client, Flask backend, Groq + Pinecone AI pipeline, Razorpay checkout, and Maps tracking.
+    `,
+    techStack: [
+      'Flutter',
+      'Flask',
+      'Supabase',
+      'Groq API',
+      'Pinecone',
+      'Razorpay',
+      'Google Maps API',
+    ],
+    images: [],
+  },
+  {
+    title: 'Developer Portfolio',
+    slug: 'developer-portfolio',
+    category: 'Personal',
+    sourceCode: 'https://github.com/bennz21/porfolio_bennz',
+    year: 2026,
+    description: `
+      <p>Personal software developer portfolio built to showcase production company systems, full-stack architecture, and AI/RAG projects for full-time engineering roles.</p>
+
+      <h3>Key Engineering Highlights</h3>
+      <ul>
+        <li>Built with React, TypeScript, Vite, Tailwind CSS, and React Router for fast client-side navigation and dedicated project case-study pages.</li>
+        <li>Implemented smooth scroll-linked animations and transitions using GSAP ScrollTrigger, custom cursor interactions, and a lightweight particle background.</li>
+      </ul>
+    `,
+    role: `
+      Full-Stack Developer — customized architecture, content, animations, and responsive UI.
+    `,
+    techStack: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'GSAP',
+      'React Router',
+    ],
+    images: [],
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
     title: 'Talent Identification with RAG & LLM',
     slug: 'talent-identification-rag-llm',
     category: 'Company',
@@ -294,35 +396,6 @@ export const PROJECTS: ProjectItem[] = [
       'PostgreSQL (Supabase)',
       'Supabase Realtime',
       'JWT',
-    ],
-    images: [],
-  },
-  {
-    title: 'Byte Eat – AI Restaurant App',
-    slug: 'byte-eat-restaurant-app',
-    category: 'Personal',
-    year: 2026,
-    description: `
-      <p>Cross-platform restaurant ordering application featuring an AI voice assistant for natural-language menu discovery, personalized recommendations, secure payments, and live delivery tracking.</p>
-
-      <h3>Key Features &amp; Architecture</h3>
-      <ul>
-        <li>Built a cross-platform mobile experience in Flutter backed by Flask APIs and Supabase.</li>
-        <li>Implemented an AI voice assistant using the Groq API and Pinecone vector search for natural-language menu recommendations and ordering interaction.</li>
-        <li>Integrated Razorpay for digital checkout and the Google Maps API for real-time delivery tracking.</li>
-      </ul>
-    `,
-    role: `
-      Solo Full-Stack &amp; Mobile Developer — built the Flutter client, Flask backend, Groq + Pinecone AI pipeline, Razorpay checkout, and Maps tracking.
-    `,
-    techStack: [
-      'Flutter',
-      'Flask',
-      'Supabase',
-      'Groq API',
-      'Pinecone',
-      'Razorpay',
-      'Google Maps API',
     ],
     images: [],
   },
@@ -384,33 +457,6 @@ export const PROJECTS: ProjectItem[] = [
     images: [],
   },
   {
-    title: 'AquaResourceWorld',
-    slug: 'aquaresourceworld',
-    category: 'Company',
-    year: 2026,
-    description: `
-      <p>International B2B marketplace platform built for an overseas client, featuring a manufacturer/vendor ecosystem, authentication, and administrative controls backed by MySQL.</p>
-
-      <h3>Key Engineering Highlights</h3>
-      <ul>
-        <li>Worked independently as sole developer to deliver the homepage, authentication flows, and admin panel.</li>
-        <li>Built a manufacturer ecosystem enabling vendors to register and upload product listings.</li>
-        <li>Owned ongoing MySQL backup management and frontend maintenance to safeguard production data.</li>
-      </ul>
-    `,
-    role: `
-      Sole Developer (Sixs Sports And Business Solutions Inc) — delivered end-to-end frontend, backend integration, vendor workflows, and MySQL backup operations.
-    `,
-    techStack: [
-      'React.js',
-      'TypeScript',
-      'MySQL',
-      'Authentication',
-      'Admin Dashboard',
-    ],
-    images: [],
-  },
-  {
     title: 'Centre for Sports Science – Website',
     slug: 'centre-for-sports-science-website',
     category: 'Company',
@@ -436,34 +482,6 @@ export const PROJECTS: ProjectItem[] = [
       'PHP',
       'MySQL',
       'cPanel',
-    ],
-    images: [],
-  },
-  {
-    title: 'Developer Portfolio',
-    slug: 'developer-portfolio',
-    category: 'Personal',
-    sourceCode: 'https://github.com/bennz21/porfolio_bennz',
-    year: 2026,
-    description: `
-      <p>Personal software developer portfolio built to showcase production company systems, full-stack architecture, and AI/RAG projects for full-time engineering roles.</p>
-
-      <h3>Key Engineering Highlights</h3>
-      <ul>
-        <li>Built with React, TypeScript, Vite, Tailwind CSS, and React Router for fast client-side navigation and dedicated project case-study pages.</li>
-        <li>Implemented smooth scroll-linked animations and transitions using GSAP ScrollTrigger, custom cursor interactions, and a lightweight particle background.</li>
-      </ul>
-    `,
-    role: `
-      Full-Stack Developer — customized architecture, content, animations, and responsive UI.
-    `,
-    techStack: [
-      'React',
-      'TypeScript',
-      'Vite',
-      'Tailwind CSS',
-      'GSAP',
-      'React Router',
     ],
     images: [],
   },

@@ -118,7 +118,34 @@ const Freelance = () => {
                     }`}
                     key={item.title}
                   />
-                ) : null,
+                ) : (
+                  <div
+                    key={item.title}
+                    className={`absolute inset-0 transition-all duration-500 w-full h-full bg-background-light border border-border p-6 flex flex-col justify-between ${
+                      item.slug !== selectedSlug ? 'opacity-0' : 'opacity-100'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-xs uppercase tracking-widest text-muted-foreground">
+                      <span>Freelance</span>
+                      <span>{item.duration}</span>
+                    </div>
+                    <div>
+                      <p className="font-anton text-3xl leading-tight text-foreground mb-4">
+                        {item.title}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {item.techStack.slice(0, 5).map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-xs px-2 py-1 bg-background text-muted-foreground border border-border"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ),
               )}
             </div>
           )}
